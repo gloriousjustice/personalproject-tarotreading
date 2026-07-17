@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mystic AI Tarot Reader</title>
+    <style>
+        body { background-color: #020617; color: #f8fafc; font-family: sans-serif; margin: 0; padding: 0; }
+        header { border-bottom: 1px solid #1e293b; background-color: rgba(15, 23, 42, 0.8); padding: 16px; text-align: center; position: sticky; top: 0; z-index: 50; }
+        h1 { color: #fbbf24; font-family: serif; font-weight: bold; letter-spacing: 0.1em; margin: 0; cursor: pointer; }
+        main { max-width: 1000px; margin: 0 auto; padding: 32px 16px; }
+        .page { display: none; }
+        .page.active { display: block; }
+        .card-box { background-color: #0f172a; border: 1px solid #1e293b; padding: 24px; border-radius: 16px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3); }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; max-width: 800px; margin: 0 auto; }
+        .grid-three-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-bottom: 24px; }
+        .grid-five-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-bottom: 24px; }
+        button { background-color: #0f172a; color: #f8fafc; border: 1px solid rgba(251, 191, 36, 0.3); padding: 24px; border-radius: 12px; cursor: pointer; transition: 0.3s; text-align: center; width: 100%; box-sizing: border-box; }
+        button:hover { background-color: #1e293b; border-color: #fbbf24; }
+        .cat-btn-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 24px; }
+        .cat-btn { padding: 8px; border-radius: 8px; background-color: #020617; border: 1px solid #1e293b; color: #94a3b8; font-size: 14px; }
+        .cat-btn.active { border-color: #fbbf24; color: #fbbf24; background-color: #0f172a; }
+        .layout-options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-bottom: 24px; }
+        .layout-opt-btn { text-align: left; padding: 16px; background-color: #020617; border: 1px solid #1e293b; border-radius: 12px; color: #cbd5e1; font-size: 14px; }
+        .layout-opt-btn:hover { color: #fde68a; border-color: rgba(251, 191, 36, 0.5); }
+        .input-label { display: block; font-size: 12px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.05em; color: #fbbf24; margin-bottom: 8px; text-align: left; }
+        input[type="text"], select { width: 100%; background-color: #020617; border: 1px solid #1e293b; border-radius: 8px; padding: 12px; color: #f8fafc; box-sizing: border-box; font-size: 14px; margin-bottom: 12px; }
+        input[type="text"]:focus, select:focus { outline: none; border-color: #fbbf24; }
+        .action-btn { background-color: #fbbf24; color: #020617; font-weight: bold; text-transform: uppercase; letter-spacing: 0.05em; padding: 14px; font-size: 14px; border: none; border-radius: 8px; width: 100%; cursor: pointer; }
+        .action-btn:hover { background-color: #f59e0b; }
+        .result-box { margin-top: 32px; padding-top: 24px; border-top: 1px solid #1e293b; display: none; }
+        .result-text { background-color: #020617; border: 1px solid #1e293b; padding: 20px; border-radius: 12px; line-height: 1.6; font-size: 15px; color: #cbd5e1; text-align: left; }
+        .back-link { display: inline-block; margin-top: 32px; color: #94a3b8; text-decoration: none; font-size: 14px; background: none; border: none; padding: 0; width: auto; cursor: pointer; }
+        .back-link:hover { color: #fbbf24; }
+        .text-center { text-align: center; }
+        .mb-8 { margin-bottom: 32px; }
+        .max-w-md { max-width: 500px; margin-left: auto; margin-right: auto; }
+        .card-input-block { background-color: #020617; padding: 16px; border: 1px solid #1e293b; border-radius: 12px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 onclick="showPage('home-page')">MYSTIC LOCAL TAROT AI</h1>
+        <div style="font-size: 11px; color: #64748b; margin-top: 4px;">Standalone Framework Connected</div>
+    </header>
+
+    <main>
+        <!-- ================= HOME PAGE ================= -->
+        <section id="home-page" class="page active text-center">
+            <h2 style="font-family: serif; color: #cbd5e1; margin-bottom: 8px;">Consult the Standalone Engine</h2>
+            <p style="color: #94a3b8; font-size: 14px;" class="mb-8 max-w-md">State your question and select a layout format. The app will generate interpretations locally using your embedded database definitions.</p>
+            
+            <div class="card-box mb-8 max-w-md">
+                <label class="input-label">What is your question or situation?</label>
+                <input type="text" id="global-question" placeholder="e.g., Will my upcoming career shift lead to long-term stability?...">
+            </div>
+
+            <div class="grid-3">
+                <button onclick="openWildCard()">
+                    <span style="display: block; font-size: 18px; font-weight: bold; color: #fbbf24; margin-bottom: 4px;">Wild Card</span>
+                    <span style="font-size: 12px; color: #94a3b8;">Single card layout for fast answers</span>
+                </button>
+                <button onclick="openThreeCard()">
+                    <span style="display: block; font-size: 18px; font-weight: bold; color: #fbbf24; margin-bottom: 4px;">3 Card Spread</span>
+                    <span style="font-size: 12px; color: #94a3b8;">Multi-angle insights</span>
+                </button>
+                <button onclick="openFiveCard()">
+                    <span style="display: block; font-size: 18px; font-weight: bold; color: #fbbf24; margin-bottom: 4px;">5 Card Spread</span>
+                    <span style="font-size: 12px; color: #94a3b8;">Comprehensive assessment</span>
+                </button>
+            </div>
+        </section>
+        <!-- ================= WILD CARD PAGE ================= -->
+        <section id="wild-card-page" class="page max-w-md">
+            <div class="card-box">
+                <h2 style="font-family: serif; color: #fbbf24; margin-top: 0; text-align: center;">Wild Card Reading</h2>
+                <div style="margin-top: 24px;">
+                    <label class="input-label">Select Card</label>
+                    <select id="wild-card-select"></select>
+                    
+                    <label class="input-label">Orientation</label>
+                    <select id="wild-card-orient">
+                        <option value="Upright">Upright</option>
+                        <option value="Reversed">Reversed</option>
+                    </select>
+                    
+                    <button onclick="processWildCard()" class="action-btn" style="margin-top: 12px;">Run Local Analysis</button>
+                </div>
+                <div id="wild-result" class="result-box">
+                    <h3 style="color: #fbbf24; margin-top: 0; font-size: 16px;">Semantic Reading</h3>
+                    <div id="wild-result-text" class="result-text"></div>
+                </div>
+                <div class="text-center">
+                    <button onclick="showPage('home-page')" class="back-link">Back to Main Menu</button>
+                </div>
+            </div>
+        </section>
+        <!-- ================= 3 CARD SPREAD PAGE ================= -->
+        <section id="three-card-page" class="page">
+            <div class="card-box mb-8">
+                <h2 style="font-family: serif; color: #fbbf24; margin-top: 0; text-align: center;">Select Your 3-Card Layout</h2>
+                <div class="cat-btn-grid">
+                    <button onclick="filterThreeCard('linear')" id="btn-cat-linear" class="cat-btn">Linear</button>
+                    <button onclick="filterThreeCard('balanced')" id="btn-cat-balanced" class="cat-btn">Balanced</button>
+                    <button onclick="filterThreeCard('foundational')" id="btn-cat-foundational" class="cat-btn">Foundational</button>
+                    <button onclick="filterThreeCard('crossed')" id="btn-cat-crossed" class="cat-btn">Crossed</button>
+                </div>
+                <div id="three-card-options" class="layout-options-grid"></div>
+            </div>
+
+            <div id="three-card-entry" class="card-box" style="display: none;">
+                <div class="text-center" style="margin-bottom: 24px;">
+                    <span style="font-size: 11px; text-transform: uppercase; font-weight: bold; color: #f59e0b; letter-spacing: 0.1em;">Selected Layout</span>
+                    <h3 id="selected-three-layout-title" style="font-family: serif; margin: 4px 0 0 0; color: #e2e8f0; font-size: 20px;"></h3>
+                </div>
+                
+                <div class="grid-three-columns">
+                    <div class="card-input-block">
+                        <label id="lbl-card1" class="input-label"></label>
+                        <select id="three-select-1"></select>
+                        <select id="three-orient-1">
+                            <option value="Upright">Upright</option>
+                            <option value="Reversed">Reversed</option>
+                        </select>
+                    </div>
+                    <div class="card-input-block">
+                        <label id="lbl-card2" class="input-label"></label>
+                        <select id="three-select-2"></select>
+                        <select id="three-orient-2">
+                            <option value="Upright">Upright</option>
+                            <option value="Reversed">Reversed</option>
+                        </select>
+                    </div>
+                    <div class="card-input-block">
+                        <label id="lbl-card3" class="input-label"></label>
+                        <select id="three-select-3"></select>
+                        <select id="three-orient-3">
+                            <option value="Upright">Upright</option>
+                            <option value="Reversed">Reversed</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button onclick="processThreeCard()" class="action-btn">Run Local Analysis</button>
+                
+                <div id="three-result" class="result-box">
+                    <h3 style="color: #fbbf24; margin-top: 0; font-size: 16px;">Semantic Reading</h3>
+                    <div id="three-result-text" class="result-text"></div>
+                </div>
+                <div class="text-center">
+                    <button onclick="showPage('home-page')" class="back-link">Back to Main Menu</button>
+                </div>
+            </div>
+        </section>
+        <!-- ================= 5 CARD SPREAD PAGE ================= -->
+        <section id="five-card-page" class="page">
+            <div class="card-box">
+                <h2 style="font-family: serif; color: #fbbf24; margin-top: 0; text-align: center;">5 Card Choice Spread</h2>
+                <p style="color: #94a3b8; font-size: 13px; text-align: center;" class="mb-8">Explores: Motivation, Ideal Outcome, Values, Option 1, and Option 2.</p>
+                
+                <div id="five-card-selectors-container" class="grid-five-columns"></div>
+                
+                <button onclick="processFiveCard()" class="action-btn">Run Local Analysis</button>
+                
+                <div id="five-result" class="result-box">
+                    <h3 style="color: #fbbf24; margin-top: 0; font-size: 16px;">Semantic Reading</h3>
+                    <div id="five-result-text" class="result-text"></div>
+                </div>
+                <div class="text-center">
+                    <button onclick="showPage('home-page')" class="back-link">Back to Main Menu</button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- ================= DATABASES PART 1 ================= -->
+    <script>
+        const MAJOR_ARCANA = {
+            "The Fool": { Upright: "New beginnings, innocence, leap of faith", Reversed: "Recklessness, poor judgment, hesitation" },
+            "The Magician": { Upright: "Manifestation, skill, power, action", Reversed: "Manipulation, illusion, wasted talent" },
+            "The High Priestess": { Upright: "Intuition, mystery, inner wisdom", Reversed: "Secrets, blocked intuition, confusion" },
+            "The Empress": { Upright: "Abundance, nurture, fertility", Reversed: "Dependence, smothering, stagnation" },
+            "The Emperor": { Upright: "Authority, structure, leadership", Reversed: "Control issues, rigidity, domination" },
+            "The Hierophant": { Upright: "Tradition, learning, spiritual guidance", Reversed: "Rebellion, nonconformity, dogma" },
+            "The Lovers": { Upright: "Love, harmony, choices, union", Reversed: "Imbalance, conflict, poor choices" },
+            "The Chariot": { Upright: "Victory, willpower, control", Reversed: "Aggression, lack of direction, defeat" },
+            "Strength": { Upright: "Courage, patience, compassion", Reversed: "Self-doubt, weakness, insecurity" },
+            "The Hermit": { Upright: "Reflection, solitude, wisdom", Reversed: "Isolation, loneliness, avoidance" },
+            "Wheel of Fortune": { Upright: "Change, luck, cycles, fate", Reversed: "Bad luck, resistance, setbacks" },
+            "Justice": { Upright: "Truth, fairness, accountability", Reversed: "Dishonesty, unfairness, imbalance" },
+            "The Hanged Man": { Upright: "Pause, surrender, new perspective", Reversed: "Delay, stalling, resistance" },
+            "Death": { Upright: "Transformation, endings, rebirth", Reversed: "Fear of change, stagnation" },
+            "Temperance": { Upright: "Balance, healing, moderation", Reversed: "Excess, imbalance, impatience" },
+            "The Devil": { Upright: "Bondage, temptation, materialism", Reversed: "Freedom, release, breaking chains" },
+            "The Tower": { Upright: "Sudden upheaval, revelation, change", Reversed: "Avoided disaster, fear of change" },
+            "The Star": { Upright: "Hope, renewal, inspiration", Reversed: "Despair, doubt, disconnection" },
+            "The Moon": { Upright: "Illusion, intuition, uncertainty", Reversed: "Confusion, fear, hidden truth revealed" },
+            "The Sun": { Upright: "Joy, success, vitality", Reversed: "Delays, pessimism, low energy" },
+            "Judgment": { Upright: "Awakening, reckoning, renewal", Reversed: "Self-doubt, refusal to change" },
+            "The World": { Upright: "Completion, achievement, wholeness", Reversed: "Delay, unfinished business" }
+        };
+        <!-- ================= DATABASES PART 2 ================= -->
+        const MINOR_ARCANA_DATA = {
+            "Ace": { Cups_U: "New love, emotional renewal, intuition, compassion, spiritual awakening", Pentacles_U: "New job, financial opportunity, prosperity, security, abundance", Swords_U: "Mental clarity, truth, insight, breakthrough, focus", Wands_U: "Inspiration, creativity, passion, initiative, motivation", Cups_R: "Emotional blockage, suppressed feelings, loneliness, missed connection, numbness", Pentacles_R: "Missed opportunity, financial delay, poor planning, instability, loss", Swords_R: "Confusion, misinformation, self-doubt, clouded judgment, uncertainty", Wands_R: "Creative block, procrastination, delay, low energy, lack of direction" },
+            "Two": { Cups_U: "Partnership, attraction, harmony, trust, cooperation", Pentacles_U: "Teamwork, balance, resource sharing, alliance, support", Swords_U: "Decision-making, balance, diplomacy, analysis, choice", Wands_U: "Planning, foresight, exploration, ambition, direction", Cups_R: "Separation, disharmony, conflict, mistrust, misunderstanding", Pentacles_R: "Unequal effort, poor cooperation, instability, imbalance, dependence", Swords_R: "Indecision, avoidance, confusion, stalemate, hesitation", Wands_R: "Fear of change, uncertainty, lack of planning, withdrawal, caution" },
+            "Three": { Cups_U: "Celebration, friendship, joy, community, support", Pentacles_U: "Collaboration, craftsmanship, learning, teamwork, growth", Swords_U: "Decision-making, balance, diplomacy, analysis, choice", Wands_U: "Expansion, opportunity, progress, adventure, confidence", Cups_R: "Isolation, overindulgence, gossip, exclusion, loneliness", Pentacles_R: "Poor quality work, disorganization, lack of skill, conflict, setbacks", Swords_R: "Recovery, forgiveness, healing, acceptance, closure", Wands_R: "Delays, obstacles, frustration, blocked progress, limitations" },
+            "Four": { Cups_U: "Reflection, contemplation, rest, meditation, evaluation", Pentacles_U: "Stability, security, savings, protection, foundation", Swords_U: "Recovery, restoration, peace, retreat, healing", Wands_U: "Celebration, harmony, homecoming, unity, happiness", Cups_R: "Withdrawal, boredom, apathy, missed opportunity, emotional stagnation", Pentacles_R: "Greed, possessiveness, fear of loss, insecurity, hoarding", Swords_R: "Restlessness, burnout, stress, exhaustion, tension", Wands_R: "Domestic conflict, instability, canceled plans, disharmony, disruption" },
+            "Five": { Cups_U: "Loss, grief, disappointment, regret, sadness", Pentacles_U: "Hardship, scarcity, insecurity, struggle, poverty", Swords_U: "Conflict, rivalry, tension, disagreement, competition", Wands_U: "Challenge, competition, determination, growth, testing", Cups_R: "Acceptance, healing, forgiveness, moving on, resilience", Pentacles_R: "Recovery, support, rebuilding, improvement, relief", Swords_R: "Reconciliation, compromise, peace, understanding, resolution", Wands_R: "Avoidance, surrender, passivity, withdrawal, reluctance" },
+            "Six": { Cups_U: "Nostalgia, kindness, generosity, innocence, harmony", Pentacles_U: "Charity, support, fairness, generosity, sharing", Swords_U: "Transition, journey, progress, moving on, improvement", Wands_U: "Victory, recognition, achievement, praise, success", Cups_R: "Living in the past, immaturity, unrealistic expectations, attachment, stagnation", Pentacles_R: "Debt, inequality, exploitation, dependence, imbalance", Swords_R: "Resistance to change, stagnation, baggage, fear, reluctance", Wands_R: "Loss of status, setback, disappointment, self-doubt, embarrassment" },
+            "Seven": { Cups_U: "Choices, imagination, dreams, possibilities, vision", Pentacles_U: "Assessment, patience, perseverance, investment, evaluation", Swords_U: "Strategy, planning, independence, cleverness, adaptability", Wands_U: "Courage, persistence, defense, resilience, conviction", Cups_R: "Confusion cleared, reality check, disappointment, poor choices, disillusionment", Pentacles_R: "Impatience, wasted effort, frustration, lack of reward, doubt", Swords_R: "Self-deception, exposure, recklessness, poor judgment, dishonesty", Wands_R: "Giving up, overwhelm, discouragement, insecurity, surrender" },
+            "Eight": { Cups_U: "Emotional growth, self-discovery, transition, wisdom, moving on", Pentacles_U: "Mastery, dedication, skill, craftsmanship, improvement", Swords_U: "Restriction, limitation, caution, self-awareness, discipline", Wands_U: "Speed, action, movement, communication, momentum", Cups_R: "Fear of change, avoidance, emotional attachment, denial, stagnation", Pentacles_R: "Lack of focus, boredom, poor workmanship, carelessness, distraction", Swords_R: "Freedom, release, empowerment, recovery, liberation", Wands_R: "Delays, frustration, obstacles, miscommunication, slowdown" },
+            "Nine": { Cups_U: "Fulfillment, gratitude, satisfaction, pleasure, contentment", Pentacles_U: "Independence, luxury, success, comfort, self-reliance", Swords_U: "Anxiety, worry, concern, introspection, awareness", Wands_U: "Resilience, persistence, endurance, strength, determination", Cups_R: "Dissatisfaction, excess, greed, emptiness, unrealistic expectations", Pentacles_R: "Dependence, financial instability, setbacks, insecurity, vulnerability", Swords_R: "Hope, recovery, relief, optimism, healing", Wands_R: "Burnout, exhaustion, fatigue, surrender, depletion" },
+            "Ten": { Cups_U: "Family happiness, fulfillment, harmony, unity, legacy", Pentacles_U: "Wealth, inheritance, prosperity, stability, security", Swords_U: "Consequences, culmination, lessons, finality, accountability", Wands_U: "Achievement, responsibility, accomplishment, completion, success", Cups_R: "Family conflict, emotional instability, broken relationships, tension, disappointment", Pentacles_R: "Financial loss, instability, disputes, insecurity, setbacks", Swords_R: "Recovery, renewal, release, transformation, acceptance", Wands_R: "Burnout, overwhelm, burden, stress, exhaustion" },
+            "Child": { Cups_U: "Curiosity, innocence, emotional messages, creativity, wonder", Pentacles_U: "Learning, opportunity, diligence, practicality, growth", Swords_U: "Curiosity, communication, intelligence, learning, ideas", Wands_U: "Enthusiasm, creativity, adventure, confidence, excitement", Cups_R: "Immaturity, insecurity, moodiness, sensitivity, dependency", Pentacles_R: "Procrastination, lack of commitment, missed chances, laziness, distraction", Swords_R: "Gossip, poor communication, confusion, immaturity, misinformation", Wands_R: "Recklessness, impulsiveness, impatience, distraction, irresponsibility" },
+            "Explorer": { Cups_U: "Romance, emotional pursuit, sensitivity, idealism, charm", Pentacles_U: "Ambition, reliability, persistence, responsibility, dedication", Swords_U: "Action, courage, determination, confidence, decisiveness", Wands_U: "Adventure, passion, boldness, exploration, initiative", Cups_R: "Jealousy, inconsistency, unrealistic expectations, mood swings, disappointment", Pentacles_R: "Laziness, stagnation, irresponsibility, procrastination, carelessness", Swords_R: "Aggression, impulsiveness, recklessness, hostility, impatience", Wands_R: "Arrogance, recklessness, overconfidence, rashness, unpredictability" },
+            "Guardian": { Cups_U: "Compassion, empathy, nurturing, intuition, emotional maturity", Pentacles_U: "Abundance, support, practicality, generosity, reliability", Swords_U: "Logic, fairness, wisdom, objectivity, authority", Wands_U: "Leadership, confidence, inspiration, charisma, influence", Cups_R: "Manipulation, emotional dependence, moodiness, insecurity, control", Pentacles_R: "Materialism, possessiveness, work obsession, stubbornness, greed", Swords_R: "Coldness, criticism, detachment, rigidity, harshness", Wands_R: "Dominance, arrogance, control, intimidation, selfishness" },
+            "Elder": { Cups_U: "Wisdom, diplomacy, emotional mastery, stability, understanding", Pentacles_U: "Prosperity, leadership, legacy, success, stewardship", Swords_U: "Intelligence, authority, strategy, truth, discipline", Wands_U: "Vision, leadership, influence, power, achievement", Cups_R: "Manipulation, hidden motives, emotional control, deceit, exploitation", Pentacles_R: "Greed, stubbornness, misuse of resources, rigidity, excess", Swords_R: "Tyranny, abuse of power, inflexibility, domination, cruelty", Wands_R: "Ruthlessness, intolerance, authoritarianism, aggression, oppression" }
+        };
+        <!-- ================= APPLICATION ENGINE LOGIC ================= -->
+        const ALL_CARDS = [];
+        Object.keys(MAJOR_ARCANA).forEach(card => ALL_CARDS.push({ name: card, type: 'major' }));
+        const suits = ['Cups', 'Pentacles', 'Swords', 'Wands'];
+        Object.keys(MINOR_ARCANA_DATA).forEach(value => {
+            suits.forEach(suit => {
+                ALL_CARDS.push({ name: `${value} of ${suit}`, type: 'minor', value, suit });
+            });
+        });
+
+        const THREE_CARD_DATABASE = {
+            linear: [["Past", "Present", "Future"], ["You", "Your Path", "Potential"], ["You", "Relationship", "Partner"], ["Situation", "Idea", "Outcome"], ["Idea", "Process", "Aspiration"]],
+            balanced: [["Mind", "Body", "Spirit"], ["Physical State", "Emotional State", "Spiritual State"], ["Subconscious", "Conscious", "Super Conscious"], ["Option 1", "Option 2", "Option 3"], ["What I think", "What I feel", "What I do"]],
+            foundational: [["Strengths", "Weaknesses", "Advice"], ["What worked well", "What didn’t work well", "Key lesson"], ["Brings you together", "Pulls you apart", "Must focus on"], ["Want from the relationship", "Your partner wants", "Your relationship is heading"], ["Option 1", "Option 2", "A decision"]],
+            crossed: [["Situation", "Obstacle", "Advice"], ["Aspiration", "Obstacle", "How to Overcome"], ["Opportunities", "Challenges", "Outcome"]]
+        };
+
+        const FIVE_CARD_LABELS = ["Motivation", "Ideal Outcome", "Values", "Option 1", "Option 2"];
+        let activeThreeLayout = null;
+
+        function lookupMeaning(cardName, orientation) {
+            if (MAJOR_ARCANA[cardName]) return MAJOR_ARCANA[cardName][orientation];
+            const match = ALL_CARDS.find(c => c.name === cardName && c.type === 'minor');
+            if (match) {
+                const lookupKey = `${match.suit}${orientation === 'Upright' ? '_U' : '_R'}`;
+                return MINOR_ARCANA_DATA[match.value][lookupKey];
+            }
+            return "";
+        }
+
+        function generateSemanticReading(payload) {
+            const question = payload.user_question;
+            const format = payload.spread_format;
+            
+            let responseHtml = `<p style="margin-top:0; color:#fbbf24; font-weight:bold; font-size:14px; margin-bottom:12px;">Reading for: "${question}"</p>`;
+            responseHtml += `<p style="margin-bottom:16px; font-style:italic; color:#94a3b8; font-size:13px;">Spread Alignment Matrix: ${format}</p>`;
+            
+            let summaryPoints = [];
+            
+            payload.retrieved_cards.forEach(c => {
+                const keywords = c.database_keywords;
+                summaryPoints.push(keywords.split(',')[0]); 
+                
+                responseHtml += `
+                    <div style="margin-bottom:16px; padding:12px; background-color:#0f172a; border-left:3px solid #fbbf24; border-radius:0 8px 8px 0;">
+                        <span style="display:block; font-size:12px; color:#fbbf24; font-weight:bold; text-transform:uppercase;">Position: ${c.position}</span>
+                        <span style="display:block; font-size:14px; font-weight:bold; color:#f8fafc; margin:2px 0 6px 0;">${c.card} (${c.orientation})</span>
+                        <p style="margin:0; font-size:13px; color:#cbd5e1; font-family:serif;">
+                            Regarding your situation, the energies of <strong>${keywords.toLowerCase()}</strong> manifest directly here. 
+                            This layout position indicates that this current dynamic anchors your approach to the path.
+                        </p>
+                    </div>
+                `;
+            });
+
+            responseHtml += `
+                <div style="margin-top:20px; padding-top:16px; border-top:1px dashed #1e293b;">
+                    <strong style="color:#fbbf24; display:block; font-size:13px; text-transform:uppercase; margin-bottom:4px;">Synthesized AI Guidance:</strong>
+                    <p style="margin:0; font-size:13px; color:#94a3b8;">
+                        Synthesizing your query on "${question}", the path moves through a phase of ${summaryPoints.slice(0,2).join(' balanced with ')}. 
+                        Align your intent with the guidance provided above to resolve constraints.
+                    </p>
+                </div>
+            `;
+            return responseHtml;
+        }
+
+        function populateDropdown(selectElement) {
+            if (!selectElement) return;
+            selectElement.innerHTML = '';
+            ALL_CARDS.forEach(card => {
+                const opt = document.createElement('option');
+                opt.value = card.name; opt.innerText = card.name;
+                selectElement.appendChild(opt);
+            });
+        }
+
+        function appInit() {
+            populateDropdown(document.getElementById('wild-card-select'));
+            for(let i=1; i<=3; i++) { populateDropdown(document.getElementById(`three-select-${i}`)); }
+            const fiveContainer = document.getElementById('five-card-selectors-container');
+            if (fiveContainer) {
+                fiveContainer.innerHTML = '';
+                FIVE_CARD_LABELS.forEach((label, i) => {
+                    const div = document.createElement('div');
+                    div.className = "card-input-block";
+                    div.innerHTML = `
+                        <label class="input-label">${i+1}. ${label}</label>
+                        <select id="five-select-${i+1}"></select>
+                        <select id="five-orient-${i+1}">
+                            <option value="Upright">Upright</option>
+                            <option value="Reversed">Reversed</option>
+                        </select>
+                    `;
+                    fiveContainer.appendChild(div);
+                    populateDropdown(document.getElementById(`five-select-${i+1}`));
+                });
+            }
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function getQuestionContext() {
+            return document.getElementById('global-question').value.trim() || "General path overview.";
+        }
+
+        function openWildCard() {
+            document.getElementById('wild-result').style.display = "none";
+            showPage('wild-card-page');
+        }
+
+        function processWildCard() {
+            const card = document.getElementById('wild-card-select').value;
+            const orient = document.getElementById('wild-card-orient').value;
+            const resultBox = document.getElementById('wild-result');
+            const resultText = document.getElementById('wild-result-text');
+            
+            const payload = {
+                user_question: getQuestionContext(),
+                spread_format: "Wild Card (Single Positioning)",
+                retrieved_cards: [{ position: "Core Focus", card: card, orientation: orient, database_keywords: lookupMeaning(card, orient) }]
+            };
+            
+            resultText.innerHTML = generateSemanticReading(payload);
+            resultBox.style.display = "block";
+        }
+
+        function openThreeCard() {
+            showPage('three-card-page');
+            filterThreeCard('linear');
+            document.getElementById('three-card-entry').style.display = "none";
+        }
+
+        function filterThreeCard(categoryKey) {
+            document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
+            const activeBtn = document.getElementById(`btn-cat-${categoryKey}`);
+            if (activeBtn) activeBtn.classList.add('active');
+            
+            const container = document.getElementById('three-card-options');
+            if (container) {
+                container.innerHTML = '';
+                THREE_CARD_DATABASE[categoryKey].forEach((arr) => {
+                    const element = document.createElement('button');
+                    element.className = "layout-opt-btn";
+                    element.innerHTML = `<span style="color:#64748b; font-size:10px; display:block; margin-bottom:2px; font-weight:bold; text-transform:uppercase;">Template Matrix</span>` + arr.join(' &rarr; ');
+                    element.onclick = () => selectThreeLayout(arr);
+                    container.appendChild(element);
+                });
+            }
+        }
+
+        function selectThreeLayout(labelsArray) {
+            activeThreeLayout = labelsArray;
+            document.getElementById('selected-three-layout-title').innerText = labelsArray.join(' - ');
+            
+            document.getElementById('lbl-card1').innerText = "Card 1: " + labelsArray[0];
+            document.getElementById('lbl-card2').innerText = "Card 2: " + labelsArray[1];
+            document.getElementById('lbl-card3').innerText = "Card 3: " + labelsArray[2];
+            
+            document.getElementById('three-result').style.display = "none";
+            const entrySection = document.getElementById('three-card-entry');
+            entrySection.style.display = "block";
+            entrySection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function processThreeCard() {
+            const resultBox = document.getElementById('three-result');
+            const resultText = document.getElementById('three-result-text');
+            
+            const payload = {
+                user_question: getQuestionContext(),
+                spread_format: `3-Card Layout (${activeThreeLayout.join(' to ')})`,
+                retrieved_cards: []
+            };
+            
+            for(let i = 1; i <= 3; i++) {
+                const card = document.getElementById(`three-select-${i}`).value;
+                const orient = document.getElementById(`three-orient-${i}`).value;
+                payload.retrieved_cards.push({
+                    position: activeThreeLayout[i-1], card: card, orientation: orient, database_keywords: lookupMeaning(card, orient)
+                });
+            }
+            
+            resultText.innerHTML = generateSemanticReading(payload);
+            resultBox.style.display = "block";
+        }
+
+        function openFiveCard() {
+            document.getElementById('five-result').style.display = "none";
+            showPage('five-card-page');
+        }
+
+        function processFiveCard() {
+            const resultBox = document.getElementById('five-result');
+            const resultText = document.getElementById('five-result-text');
+            
+            const payload = {
+                user_question: getQuestionContext(),
+                spread_format: "5-Card Choice Spread Matrix",
+                retrieved_cards: []
+            };
+            
+            FIVE_CARD_LABELS.forEach((label, index) => {
+                const step = index + 1;
+                const card = document.getElementById(`five-select-${step}`).value;
+                const orient = document.getElementById(`five-orient-${step}`).value;
+                payload.retrieved_cards.push({
+                    position: label, card: card, orientation: orient, database_keywords: lookupMeaning(card, orient)
+                });
+            });
+            
+            resultText.innerHTML = generateSemanticReading(payload);
+            resultBox.style.display = "block";
+        }
+
+        appInit();
+    </script>
+</body>
+</html>
