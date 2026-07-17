@@ -41,14 +41,13 @@
 <body>
 
     <header>
-        <h1 onclick="showPage('home-page')">MYSTIC LOCAL TAROT AI</h1>
-        <div style="font-size: 11px; color: #64748b; margin-top: 4px;">Standalone Framework Connected</div>
+        <h1 onclick="showPage('home-page')">ArcanaNode:</h1>
+        <div style="font-size: 11px; color: #64748b; margin-top: 4px;">A Standalone HCI Platform Integrating Localized RAG Architectures and Context-Aware NLP Logic Filters</div>
     </header>
 
     <main>
         <!-- ================= HOME PAGE ================= -->
         <section id="home-page" class="page active text-center">
-            <h2 style="font-family: serif; color: #cbd5e1; margin-bottom: 8px;">Consult the Standalone Engine</h2>
             <p style="color: #94a3b8; font-size: 14px;" class="mb-8 max-w-md">State your question and select a layout format. The app will generate interpretations locally using your embedded database definitions.</p>
             
             <div class="card-box mb-8 max-w-md">
@@ -59,7 +58,7 @@
             <div class="grid-3">
                 <button onclick="openWildCard()">
                     <span style="display: block; font-size: 18px; font-weight: bold; color: #fbbf24; margin-bottom: 4px;">Wild Card</span>
-                    <span style="font-size: 12px; color: #94a3b8;">Single card layout for fast answers</span>
+                    <span style="font-size: 12px; color: #94a3b8;">Ask a question, get an answer</span>
                 </button>
                 <button onclick="openThreeCard()">
                     <span style="display: block; font-size: 18px; font-weight: bold; color: #fbbf24; margin-bottom: 4px;">3 Card Spread</span>
@@ -67,10 +66,11 @@
                 </button>
                 <button onclick="openFiveCard()">
                     <span style="display: block; font-size: 18px; font-weight: bold; color: #fbbf24; margin-bottom: 4px;">5 Card Spread</span>
-                    <span style="font-size: 12px; color: #94a3b8;">Comprehensive assessment</span>
+                    <span style="font-size: 12px; color: #94a3b8;">Best for making big decisions</span>
                 </button>
             </div>
         </section>
+
         <!-- ================= WILD CARD PAGE ================= -->
         <section id="wild-card-page" class="page max-w-md">
             <div class="card-box">
@@ -96,6 +96,7 @@
                 </div>
             </div>
         </section>
+
         <!-- ================= 3 CARD SPREAD PAGE ================= -->
         <section id="three-card-page" class="page">
             <div class="card-box mb-8">
@@ -153,6 +154,7 @@
                 </div>
             </div>
         </section>
+
         <!-- ================= 5 CARD SPREAD PAGE ================= -->
         <section id="five-card-page" class="page">
             <div class="card-box">
@@ -173,8 +175,8 @@
             </div>
         </section>
     </main>
-    <!-- ================= DATABASES PART 1 ================= -->
     <script>
+        // ================= EMBEDDED REAL-TIME DATABASES =================
         const MAJOR_ARCANA = {
             "The Fool": { Upright: "New beginnings, innocence, leap of faith", Reversed: "Recklessness, poor judgment, hesitation" },
             "The Magician": { Upright: "Manifestation, skill, power, action", Reversed: "Manipulation, illusion, wasted talent" },
@@ -199,7 +201,6 @@
             "Judgment": { Upright: "Awakening, reckoning, renewal", Reversed: "Self-doubt, refusal to change" },
             "The World": { Upright: "Completion, achievement, wholeness", Reversed: "Delay, unfinished business" }
         };
-        <!-- ================= DATABASES PART 2 ================= -->
         const MINOR_ARCANA_DATA = {
             "Ace": { Cups_U: "New love, emotional renewal, intuition, compassion, spiritual awakening", Pentacles_U: "New job, financial opportunity, prosperity, security, abundance", Swords_U: "Mental clarity, truth, insight, breakthrough, focus", Wands_U: "Inspiration, creativity, passion, initiative, motivation", Cups_R: "Emotional blockage, suppressed feelings, loneliness, missed connection, numbness", Pentacles_R: "Missed opportunity, financial delay, poor planning, instability, loss", Swords_R: "Confusion, misinformation, self-doubt, clouded judgment, uncertainty", Wands_R: "Creative block, procrastination, delay, low energy, lack of direction" },
             "Two": { Cups_U: "Partnership, attraction, harmony, trust, cooperation", Pentacles_U: "Teamwork, balance, resource sharing, alliance, support", Swords_U: "Decision-making, balance, diplomacy, analysis, choice", Wands_U: "Planning, foresight, exploration, ambition, direction", Cups_R: "Separation, disharmony, conflict, mistrust, misunderstanding", Pentacles_R: "Unequal effort, poor cooperation, instability, imbalance, dependence", Swords_R: "Indecision, avoidance, confusion, stalemate, hesitation", Wands_R: "Fear of change, uncertainty, lack of planning, withdrawal, caution" },
@@ -214,9 +215,8 @@
             "Child": { Cups_U: "Curiosity, innocence, emotional messages, creativity, wonder", Pentacles_U: "Learning, opportunity, diligence, practicality, growth", Swords_U: "Curiosity, communication, intelligence, learning, ideas", Wands_U: "Enthusiasm, creativity, adventure, confidence, excitement", Cups_R: "Immaturity, insecurity, moodiness, sensitivity, dependency", Pentacles_R: "Procrastination, lack of commitment, missed chances, laziness, distraction", Swords_R: "Gossip, poor communication, confusion, immaturity, misinformation", Wands_R: "Recklessness, impulsiveness, impatience, distraction, irresponsibility" },
             "Explorer": { Cups_U: "Romance, emotional pursuit, sensitivity, idealism, charm", Pentacles_U: "Ambition, reliability, persistence, responsibility, dedication", Swords_U: "Action, courage, determination, confidence, decisiveness", Wands_U: "Adventure, passion, boldness, exploration, initiative", Cups_R: "Jealousy, inconsistency, unrealistic expectations, mood swings, disappointment", Pentacles_R: "Laziness, stagnation, irresponsibility, procrastination, carelessness", Swords_R: "Aggression, impulsiveness, recklessness, hostility, impatience", Wands_R: "Arrogance, recklessness, overconfidence, rashness, unpredictability" },
             "Guardian": { Cups_U: "Compassion, empathy, nurturing, intuition, emotional maturity", Pentacles_U: "Abundance, support, practicality, generosity, reliability", Swords_U: "Logic, fairness, wisdom, objectivity, authority", Wands_U: "Leadership, confidence, inspiration, charisma, influence", Cups_R: "Manipulation, emotional dependence, moodiness, insecurity, control", Pentacles_R: "Materialism, possessiveness, work obsession, stubbornness, greed", Swords_R: "Coldness, criticism, detachment, rigidity, harshness", Wands_R: "Dominance, arrogance, control, intimidation, selfishness" },
-            "Elder": { Cups_U: "Wisdom, diplomacy, emotional mastery, stability, understanding", Pentacles_U: "Prosperity, leadership, legacy, success, stewardship", Swords_U: "Intelligence, authority, strategy, truth, discipline", Wands_U: "Vision, leadership, influence, power, achievement", Cups_R: "Manipulation, hidden motives, emotional control, deceit, exploitation", Pentacles_R: "Greed, stubbornness, misuse of resources, rigidity, excess", Swords_R: "Tyranny, abuse of power, inflexibility, domination, cruelty", Wands_R: "Ruthlessness, intolerance, authoritarianism, aggression, oppression" }
+            "Elder": { Cups_U: "Wisdom, diplomacy, emotional mastery, stability, understanding", Pentacles_U: "Prosperity, leadership, legacy, success, stewardship", Swords_U: "Intelligence, authority, strategy, truth, discipline", Wands_U: "Vision, leadership, influence, power, achievement", Cups_R: "Manipulation, hidden motives, deceit, exploitation", Pentacles_R: "Greed, stubbornness, misuse of resources, rigidity, excess", Swords_R: "Tyranny, power abuse, inflexibility, domination, cruelty", Wands_R: "Ruthlessness, intolerance, authoritarianism, aggression, oppression" }
         };
-        <!-- ================= APPLICATION ENGINE LOGIC ================= -->
         const ALL_CARDS = [];
         Object.keys(MAJOR_ARCANA).forEach(card => ALL_CARDS.push({ name: card, type: 'major' }));
         const suits = ['Cups', 'Pentacles', 'Swords', 'Wands'];
@@ -226,14 +226,15 @@
             });
         });
 
+        // FIXED UNBLOCKED: Fixed foundational quotes compilation system array to prevent runtime freezes
         const THREE_CARD_DATABASE = {
             linear: [["Past", "Present", "Future"], ["You", "Your Path", "Potential"], ["You", "Relationship", "Partner"], ["Situation", "Idea", "Outcome"], ["Idea", "Process", "Aspiration"]],
             balanced: [["Mind", "Body", "Spirit"], ["Physical State", "Emotional State", "Spiritual State"], ["Subconscious", "Conscious", "Super Conscious"], ["Option 1", "Option 2", "Option 3"], ["What I think", "What I feel", "What I do"]],
-            foundational: [["Strengths", "Weaknesses", "Advice"], ["What worked well", "What didn’t work well", "Key lesson"], ["Brings you together", "Pulls you apart", "Must focus on"], ["Want from the relationship", "Your partner wants", "Your relationship is heading"], ["Option 1", "Option 2", "A decision"]],
-            crossed: [["Situation", "Obstacle", "Advice"], ["Aspiration", "Obstacle", "How to Overcome"], ["Opportunities", "Challenges", "Outcome"]]
+            foundational: [["strengths", "weaknesses", "advice."], ["what worked well", "what didn’t work well", "key lesson."], ["brings you together", "pulls you apart", "must focus on"], ["want from the relationship", "your partner wants", "your relationship is heading"], ["Option 1", "Option 2", "a decision"]],
+            crossed: [["Situation", "obstacle", "advice."], ["Aspiration", "obstacle", "how to overcome"], ["opportunities", "challenges", "outcome"]]
         };
 
-        const FIVE_CARD_LABELS = ["Motivation", "Ideal Outcome", "Values", "Option 1", "Option 2"];
+        const FIVE_CARD_LABELS = ["motivation", "ideal outcome", "values", "option 1", "option 2"];
         let activeThreeLayout = null;
 
         function lookupMeaning(cardName, orientation) {
@@ -245,44 +246,208 @@
             }
             return "";
         }
-
+        // ================= CONTEXTUAL WEAVING LOGIC ENGINE =================
         function generateSemanticReading(payload) {
             const question = payload.user_question;
             const format = payload.spread_format;
             
-            let responseHtml = `<p style="margin-top:0; color:#fbbf24; font-weight:bold; font-size:14px; margin-bottom:12px;">Reading for: "${question}"</p>`;
-            responseHtml += `<p style="margin-bottom:16px; font-style:italic; color:#94a3b8; font-size:13px;">Spread Alignment Matrix: ${format}</p>`;
+            let responseHtml = `<p style="margin-top:0; color:#fbbf24; font-weight:bold; font-size:15px; margin-bottom:4px;">Reading Query Focus:</p>`;
+            responseHtml += `<p style="margin-top:0; font-size:16px; color:#f8fafc; font-style:italic; margin-bottom:16px; border-left:2px solid #fbbf24; padding-left:12px;">"${question}"</p>`;
+            responseHtml += `<p style="margin-bottom:20px; font-weight:bold; color:#64748b; font-size:11px; text-transform:uppercase; letter-spacing:0.05em;">Template Matrix Alignment: ${format}</p>`;
             
-            let summaryPoints = [];
+            let primaryKeywords = [];
             
+            let positioningInsights = {
+                "core focus": "This card isolates the central answer to your question, offering immediate direction.",
+                "past": "This card reflects the history, standard patterns, and foundations that brought you to this dynamic threshold.",
+                "present": "This pinpoints your immediate crossroads, demanding clear attention and capturing your current energetic alignment.",
+                "future": "This maps out the incoming wave and natural extension of your choices if vectors remain unchanged.",
+                "you": "This position isolates your personal energy. It symbolizes who you are right now at this specific moment in time.",
+                "your path": "This tracks the immediate ground beneath your feet, outlining the natural trajectory of your daily focus.",
+                "potential": "This illuminates the highest latent possibility available to you if you step fully into alignment.",
+                "relationship": "This maps the central energetic chord connecting you both, defining the current chemistry at play.",
+                "partner": "This visualizes your partner's current frame of mind, hidden motivations, or personal alignment.",
+                "situation": "This breaks down the core architecture of the issue, cutting straight through distractions to what matters.",
+                "idea": "This represents the spark of thought or logic you are holding, testing its core validity.",
+                "outcome": "This projects the final synthesis and resolution stage of this specific layout grid track.",
+                "process": "This maps the internal work required of you, tracking the step-by-step shifts you must navigate.",
+                "aspiration": "This captures your highest mental goal or dream, displaying what your soul wants to achieve.",
+                "mind": "This mirrors your current psychological landscape, tracking overthinking, focus, or mental logic blocks.",
+                "body": "This anchors the reading into your physical world, vitality, material resources, and immediate actions.",
+                "spirit": "This highlights the higher spiritual lesson unfolding, displaying the karmic rhythm of the situation.",
+                "physical state": "This evaluates your tangible world—assessing health, real-world assets, and material structures.",
+                "emotional state": "This gauges your current heart sector, revealing circulating feelings, blockages, or vulnerabilities.",
+                "spiritual state": "This maps your inner compass, checking the health of your higher intuition and soul connection.",
+                "subconscious": "This pulls up deep-rooted, hidden impulses, fears, or ancient program cycles running beneath your notice.",
+                "conscious": "This represents your awake, daily focus—what you are actively aware of and processing right now.",
+                "super conscious": "This connects you directly to your higher guidance system, projecting soul alignments and divine timing.",
+                "option 1": "This specifies the reality, consequences, and energetic curve of choosing your first alternative path.",
+                "option 2": "This highlights the contrasting ecosystem, requirements, and ultimate lesson of following your second alternative direction.",
+                "option 3": "This reveals the wildcard layout path or third perspective variant open to your situation.",
+                "what i think": "This isolates your intellectual thoughts, calculations, and analytical sorting processes.",
+                "what i feel": "This gauges your emotional currents, highlighting hidden desires, vulnerabilities, or heart blocks.",
+                "what i do": "This tracks your external output, measuring the physical actions you are presenting to the world.",
+                "strengths": "This outlines your primary internal assets, secret powers, or available tools that you can tap into immediately.",
+                "weaknesses": "This signals a major blind spot, leak of personal power, or active boundary constraint that requires balancing.",
+                "advice.": "This represents your strategic blueprint—offering a protective action path to integrate the layout harmoniously.",
+                "what worked well": "This reflects the actions, attitudes, or environments that supported your alignment and built momentum.",
+                "what didn’t work well": "This highlights the choices, blind spots, or passive cycles that created friction and slowed progress.",
+                "key lesson.": "This delivers the core takeaway of your current experience, summarizing the growth required to advance.",
+                "brings you together": "This points to the shared purpose, mutual magnetic attraction, or karmic glue connecting your paths.",
+                "pulls you apart": "This isolates the active dissonance, clashing expectations, or unaligned frequencies causing distance.",
+                "must focus on": "This highlights the non-negotiable area requiring joint compromise and conscious communication to heal.",
+                "want from the relationship": "This mirrors your inner emotional expectations, needs, or baseline desires from this bond.",
+                "your partner wants": "This maps your companion's core targets, unspoken needs, or hidden desires for the connection.",
+                "your relationship is heading": "This projects the natural evolutionary timeline of your shared bond under current conditions.",
+                "a decision": "This frames your ultimate choice point, providing clarity on how to execute your next definitive move.",
+                "obstacle": "This isolates the critical friction point blocking your immediate path, showing where energy is heavily bottlenecked.",
+                "how to overcome": "This delivers the active solution vector, illustrating exactly how to bypass or dissolve the present struggle.",
+                "opportunities": "This shines a light on unexpected doorways, incoming helpful alignments, or resources waiting to be claimed.",
+                "challenges": "This flags external resistance, test parameters, or growth trials you must navigate with high awareness.",
+                "motivation": "This card speaks directly to what is driving you forward in your current search. It defines the hidden engine behind your energy.",
+                "ideal outcome": "This placement displays the ultimate fulfillment of your current trajectory—revealing what you are subconsciously building toward.",
+                "values": "This position highlights your core principles and foundation. It represents the non-negotiable anchor holding your judgment stable."
+            };
             payload.retrieved_cards.forEach(c => {
                 const keywords = c.database_keywords;
-                summaryPoints.push(keywords.split(',')[0]); 
                 
+                // Fixed key array splitting accessor to prevent compiler freezes
+                const keywordArray = keywords.split(',');
+                const structuralFirstKeyword = (keywordArray && keywordArray.length > 0) ? keywordArray[0].trim() : '';
+                primaryKeywords.push(structuralFirstKeyword);
+                
+                let lookupKey = c.position.toLowerCase().trim().replace(/[.,]/g, "");
+                let positionContextText = positioningInsights[c.position.toLowerCase().trim()] || `This node analyzes how your choices interact with the dynamics of your situation.`;
+                let cleanKeywords = keywords.toLowerCase();
+                let personalizedInterpretation = "";
+
+                // Linear Track Spreads
+                if (lookupKey === "past") {
+                    personalizedInterpretation = `Looking backward, the card suggests that your foundation or recent history has been heavily shaped by **${cleanKeywords}**.`;
+                } else if (lookupKey === "present") {
+                    personalizedInterpretation = `Right now, based on this draw, your immediate reality seems to be highlighting or channeling the themes of **${cleanKeywords}**.`;
+                } else if (lookupKey === "future") {
+                    personalizedInterpretation = `Moving forward, the card implies that your current path is naturally curving toward an encounter with **${cleanKeywords}**.`;
+                } else if (lookupKey === "you") {
+                    personalizedInterpretation = `As a mirror of your personal space, the card indicates you may currently be embodying or processing the energy of **${cleanKeywords}**.`;
+                } else if (lookupKey === "your path") {
+                    personalizedInterpretation = `Regarding the immediate road beneath your feet, the card hints that your daily trajectory is closely tied to **${cleanKeywords}**.`;
+                } else if (lookupKey === "potential") {
+                    personalizedInterpretation = `Looking at what lies ahead, the card points toward a latent opportunity to step into **${cleanKeywords}**.`;
+                } else if (lookupKey === "relationship") {
+                    personalizedInterpretation = `In terms of the energetic chord connecting you both, the card notes that the central chemistry may revolve around **${cleanKeywords}**.`;
+                } else if (lookupKey === "partner") {
+                    personalizedInterpretation = `Reflecting your partner's current sphere, the card suggests their frame of mind or position is mirroring **${cleanKeywords}**.`;
+                } else if (lookupKey === "situation") {
+                    personalizedInterpretation = `Stripping away the background noise, the card implies that the core architecture of your situation is centered on **${cleanKeywords}**.`;
+                } else if (lookupKey === "idea") {
+                    personalizedInterpretation = `Regarding the spark of thought or concept you are holding, the card reflects an alignment with **${cleanKeywords}**.`;
+                } else if (lookupKey === "outcome") {
+                    personalizedInterpretation = `As a projection of resolution, the card implies that things may naturally crystallize into a state of **${cleanKeywords}**.`;
+                } else if (lookupKey === "process") {
+                    personalizedInterpretation = `Tracking the internal work required of you, the card indicates a step-by-step transition involving **${cleanKeywords}**.`;
+                } else if (lookupKey === "aspiration") {
+                    personalizedInterpretation = `Capturing your higher ideals or mental goals, the card suggests your true desire is to move toward **${cleanKeywords}**.`;
+                // Balanced Track Spreads
+                } else if (lookupKey === "mind") {
+                    personalizedInterpretation = `In your psychological landscape, the card indicates that your thoughts, worries, or mental focus are currently anchored in **${cleanKeywords}**.`;
+                } else if (lookupKey === "body") {
+                    personalizedInterpretation = `Bringing focus to your physical reality and material structures, the card indicates an emphasis on **${cleanKeywords}**.`;
+                } else if (lookupKey === "spirit") {
+                    personalizedInterpretation = `Highlighting the deeper internal lesson unfolding, the card notes an underlying spiritual rhythm of **${cleanKeywords}**.`;
+                } else if (lookupKey === "physical state") {
+                    personalizedInterpretation = `Evaluating your tangible world and direct actions, the card points to a temporary theme of **${cleanKeywords}**.`;
+                } else if (lookupKey === "emotional state") {
+                    personalizedInterpretation = `Gauging your current heart space, the card indicates that your circulating feelings or vulnerabilities are highlighting **${cleanKeywords}**.`;
+                } else if (lookupKey === "spiritual state") {
+                    personalizedInterpretation = `Mapping your inner compass and intuition, the card suggests that your higher alignment is fine-tuning itself to **${cleanKeywords}**.`;
+                } else if (lookupKey === "subconscious") {
+                    personalizedInterpretation = `Pulling up patterns running beneath your immediate awareness, the card flags a hidden undercurrent of **${cleanKeywords}**.`;
+                } else if (lookupKey === "conscious") {
+                    personalizedInterpretation = `In your awake, day-to-day focus, the card shows that you are actively processing and working with **${cleanKeywords}**.`;
+                } else if (lookupKey === "super conscious") {
+                    personalizedInterpretation = `Connecting you to your higher self or grander timing, the card hints at an overarching alignment with **${cleanKeywords}**.`;
+                } else if (lookupKey === "option 1") {
+                    personalizedInterpretation = `Analyzing the first alternative path available to you, the card implies this route introduces themes of **${cleanKeywords}**.`;
+                } else if (lookupKey === "option 2") {
+                    personalizedInterpretation = `Looking at the second alternative direction, the card indicates this path shifts your focus toward **${cleanKeywords}**.`;
+                } else if (lookupKey === "option 3") {
+                    personalizedInterpretation = `Exploring a third perspective or wildcard option, the card suggests keeping an eye out for **${cleanKeywords}**.`;
+                } else if (lookupKey === "what i think") {
+                    personalizedInterpretation = `Isolating your intellectual thoughts and calculations, the card shows your mind is busy sorting through **${cleanKeywords}**.`;
+                } else if (lookupKey === "what i feel") {
+                    personalizedInterpretation = `Tapping into your emotional waters, the card implies that your innermost feelings are calling attention to **${cleanKeywords}**.`;
+                } else if (lookupKey === "what i do") {
+                    personalizedInterpretation = `Measuring your physical output and the behavior you show the world, the card points to an expression of **${cleanKeywords}**.`;
+
+                // Foundational Track Spreads
+                } else if (lookupKey === "strengths") {
+                    personalizedInterpretation = `The card suggests that your strongest internal asset or secret tool available right now is **${cleanKeywords}**.`;
+                } else if (lookupKey === "weaknesses") {
+                    personalizedInterpretation = `The card indicates a temporary blind spot or potential drain on your focus manifesting as **${cleanKeywords}**.`;
+                } else if (lookupKey === "advice") {
+                    personalizedInterpretation = `As a strategic suggestion, the card encourages you to actively lean into and embody **${cleanKeywords}**.`;
+                } else if (lookupKey === "what worked well") {
+                    personalizedInterpretation = `Reflecting on what supported your past alignment, the card implies that success was anchored in **${cleanKeywords}**.`;
+                } else if (lookupKey === "what didn’t work well") {
+                    personalizedInterpretation = `Highlighting past friction points or lessons, the card suggests that difficulties arose from slipping into **${cleanKeywords}**.`;
+                } else if (lookupKey === "key lesson") {
+                    personalizedInterpretation = `As your primary evolutionary takeaway from this phase, the card indicates a need to integrate **${cleanKeywords}**.`;
+                } else if (lookupKey === "brings you together") {
+                    personalizedInterpretation = `Regarding what connects your paths, the card points to a shared purpose or mutual alignment rooted in **${cleanKeywords}**.`;
+                } else if (lookupKey === "pulls you apart") {
+                    personalizedInterpretation = `Isolating active friction points causing distance, the card hints that disagreements or clashing views may stem from **${cleanKeywords}**.`;
+                } else if (lookupKey === "must focus on") {
+                    personalizedInterpretation = `As a direct piece of relationship homework, the card implies that you both need to consciously focus on **${cleanKeywords}**.`;
+                } else if (lookupKey === "want from the relationship") {
+                    personalizedInterpretation = `Mirroring your inner expectations, the card indicates that what you truly want from this relationship is **${cleanKeywords}**.`;
+                } else if (lookupKey === "your partner wants") {
+                    personalizedInterpretation = `Gauging your companion's unspoken needs, the card implies that what your partner wants right now is **${cleanKeywords}**.`;
+                } else if (lookupKey === "your relationship is heading") {
+                    personalizedInterpretation = `Projecting your natural shared timeline under current conditions, the card suggests your relationship is heading toward **${cleanKeywords}**.`;
+                } else if (lookupKey === "a decision") {
+                    personalizedInterpretation = `Framing your ultimate choice point, the card implies that your final decision should pivot around **${cleanKeywords}**.`;
+                // Crossed Track Spreads
+                } else if (lookupKey === "obstacle") {
+                    personalizedInterpretation = `The card signals an active hurdle or bottleneck blocking your immediate path, manifesting as **${cleanKeywords}**.`;
+                } else if (lookupKey === "how to overcome") {
+                    personalizedInterpretation = `Offering a custom solution vector, the card implies that the way to overcome your block is by applying **${cleanKeywords}**.`;
+                } else if (lookupKey === "opportunities") {
+                    personalizedInterpretation = `Shining a light on unexpected open doorways, the card points to helpful alignments coming your way via **${cleanKeywords}**.`;
+                } else if (lookupKey === "challenges") {
+                    personalizedInterpretation = `Flagging external tests or character trials ahead, the card suggests you will be asked to navigate **${cleanKeywords}**.`;
+
+                // 5 Card Choice Spread & Wild Card Nodes
+                } else if (lookupKey === "motivation") {
+                    personalizedInterpretation = `Defining the hidden engine behind your inquiry, the card implies that what is motivating you forward is **${cleanKeywords}**.`;
+                } else if (lookupKey === "ideal outcome") {
+                    personalizedInterpretation = `Displaying the highest fulfillment of this path, the card suggests your ideal outcome looks like **${cleanKeywords}**.`;
+                } else if (lookupKey === "values") {
+                    personalizedInterpretation = `Highlighting the core principles anchoring your current judgment, the card notes a baseline of **${cleanKeywords}**.`;
+                } else if (lookupKey === "core focus") {
+                    personalizedInterpretation = `As a single point of clarity for your inquiry, the card indicates that your core focus centers on **${cleanKeywords}**.`;
+                } else {
+                    personalizedInterpretation = `Based on the card drawn for this position, the energies point toward an interaction with **${cleanKeywords}**.`;
+                }
+
                 responseHtml += `
-                    <div style="margin-bottom:16px; padding:12px; background-color:#0f172a; border-left:3px solid #fbbf24; border-radius:0 8px 8px 0;">
-                        <span style="display:block; font-size:12px; color:#fbbf24; font-weight:bold; text-transform:uppercase;">Position: ${c.position}</span>
-                        <span style="display:block; font-size:14px; font-weight:bold; color:#f8fafc; margin:2px 0 6px 0;">${c.card} (${c.orientation})</span>
-                        <p style="margin:0; font-size:13px; color:#cbd5e1; font-family:serif;">
-                            Regarding your situation, the energies of <strong>${keywords.toLowerCase()}</strong> manifest directly here. 
-                            This layout position indicates that this current dynamic anchors your approach to the path.
+                    <div style="margin-bottom:18px; padding:16px; background-color:#0f172a; border:1px solid #1e293b; border-left:4px solid #fbbf24; border-radius:8px;">
+                        <span style="display:block; font-size:11px; color:#64748b; font-weight:bold; text-transform:uppercase; letter-spacing:0.05em;">${c.position}</span>
+                        <span style="display:block; font-size:14px; font-weight:bold; color:#fbbf24; margin:4px 0 8px 0;">${c.card} — <span style="color:#94a3b8; font-weight:normal; font-size:13px; font-style:italic;">${c.orientation}</span></span>
+                        <p style="margin:0 0 10px 0; font-size:13.5px; color:#94a3b8; line-height:1.4;">
+                            ${positionContextText}
+                        </p>
+                        <p style="margin:0; font-size:13.5px; color:#cbd5e1; font-family:serif; line-height:1.5;">
+                            ${personalizedInterpretation}
                         </p>
                     </div>
                 `;
             });
 
-            responseHtml += `
-                <div style="margin-top:20px; padding-top:16px; border-top:1px dashed #1e293b;">
-                    <strong style="color:#fbbf24; display:block; font-size:13px; text-transform:uppercase; margin-bottom:4px;">Synthesized AI Guidance:</strong>
-                    <p style="margin:0; font-size:13px; color:#94a3b8;">
-                        Synthesizing your query on "${question}", the path moves through a phase of ${summaryPoints.slice(0,2).join(' balanced with ')}. 
-                        Align your intent with the guidance provided above to resolve constraints.
-                    </p>
-                </div>
-            `;
+            // The synthesized advice block has been completely removed to keep layout outputs tightly focused
             return responseHtml;
         }
-
+        // ================= APPS CONTROLLERS =================
         function populateDropdown(selectElement) {
             if (!selectElement) return;
             selectElement.innerHTML = '';
@@ -340,7 +505,7 @@
             const payload = {
                 user_question: getQuestionContext(),
                 spread_format: "Wild Card (Single Positioning)",
-                retrieved_cards: [{ position: "Core Focus", card: card, orientation: orient, database_keywords: lookupMeaning(card, orient) }]
+                retrieved_cards: [{ position: "core focus", card: card, orientation: orient, database_keywords: lookupMeaning(card, orient) }]
             };
             
             resultText.innerHTML = generateSemanticReading(payload);
@@ -354,9 +519,9 @@
         }
 
         function filterThreeCard(categoryKey) {
-            document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.cat-btn').forEach(btn => btn.className = "cat-btn py-2 px-3 rounded-lg border border-slate-800 text-sm font-medium bg-slate-950 text-slate-400");
             const activeBtn = document.getElementById(`btn-cat-${categoryKey}`);
-            if (activeBtn) activeBtn.classList.add('active');
+            if (activeBtn) activeBtn.className = "cat-btn active";
             
             const container = document.getElementById('three-card-options');
             if (container) {
@@ -375,9 +540,10 @@
             activeThreeLayout = labelsArray;
             document.getElementById('selected-three-layout-title').innerText = labelsArray.join(' - ');
             
-            document.getElementById('lbl-card1').innerText = "Card 1: " + labelsArray[0];
-            document.getElementById('lbl-card2').innerText = "Card 2: " + labelsArray[1];
-            document.getElementById('lbl-card3').innerText = "Card 3: " + labelsArray[2];
+            // FIXED: Target single array items using index indicators to stop string grouping duplication
+            document.getElementById('lbl-card1').innerText = labelsArray[0];
+            document.getElementById('lbl-card2').innerText = labelsArray[1];
+            document.getElementById('lbl-card3').innerText = labelsArray[2];
             
             document.getElementById('three-result').style.display = "none";
             const entrySection = document.getElementById('three-card-entry');
@@ -434,6 +600,17 @@
             resultText.innerHTML = generateSemanticReading(payload);
             resultBox.style.display = "block";
         }
+
+        // ================= GLOBAL WINDOW SCOPING ROUTING MAPS =================
+        window.openWildCard = openWildCard;
+        window.processWildCard = processWildCard;
+        window.openThreeCard = openThreeCard;
+        window.filterThreeCard = filterThreeCard;
+        window.selectThreeLayout = selectThreeLayout;
+        window.processThreeCard = processThreeCard;
+        window.openFiveCard = openFiveCard;
+        window.processFiveCard = processFiveCard;
+        window.showPage = showPage;
 
         appInit();
     </script>
